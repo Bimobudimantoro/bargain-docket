@@ -47,7 +47,7 @@ function renderTally() {
   const blocks = [
     [`${deals.length}`, 'deals on the docket'],
     [`${stores.length}`, stores.length === 1 ? 'store read today' : 'stores read today'],
-    [`${strong.length}`, 'cuts of 30% or more'],
+    [`${strong.length}`, 'cuts we call strong'],
     [`${money(saved)}`, 'saved on those cuts'],
   ];
   tally.replaceChildren();

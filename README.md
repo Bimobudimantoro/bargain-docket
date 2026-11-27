@@ -4,7 +4,7 @@
 [![make.fun rank](https://make.fun/badge/black-friday-deal-finder-01/Bimobudimantoro/bargain-docket/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
 [![make.fun reward](https://make.fun/badge/black-friday-deal-finder-01/Bimobudimantoro/bargain-docket/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
 
-A static Black Friday deal finder: 124 deals read from the stores' own pages on 27 November 2026,
+A static Black Friday deal finder: 142 deals read from the stores' own pages on 27 November 2026,
 each with its product, store, sale price, the store's own was-price, the discount, a link to the
 product at that store, and the minute the price was read. Search, category, store, minimum-discount
 and sort all work; every deal carries a verdict on whether the cut is real.
