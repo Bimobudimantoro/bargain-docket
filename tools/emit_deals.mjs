@@ -10,6 +10,17 @@ const read = (file) => {
 const label = (row) =>
   (row.page || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\?.*$/, '');
 
+// Feed titles arrive HTML-escaped; decode once so a quote stays a quote.
+const decodeEntities = (name) =>
+  name
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ');
+
 // Amazon titles run on into badges and breadcrumbs; keep the product, drop the rest.
 const amazonTitle = (name) =>
   name
@@ -31,7 +42,7 @@ for (const row of rows) {
   if (!(row.was > row.sale) || row.sale <= 0) continue;
   seen.add(fingerprint);
   deals.push([
-    row.store === 'Amazon' ? amazonTitle(row.product) : row.product.replace(/^"|"$/g, '').trim(),
+    decodeEntities(row.store === 'Amazon' ? amazonTitle(row.product) : row.product.replace(/^"|"$/g, '').trim()),
     row.store,
     Math.round(row.sale * 100) / 100,
     Math.round(row.was * 100) / 100,
