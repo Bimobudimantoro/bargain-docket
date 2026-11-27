@@ -41,8 +41,11 @@ for (const row of rows) {
   if (!url || seen.has(fingerprint)) continue;
   if (!(row.was > row.sale) || row.sale <= 0) continue;
   seen.add(fingerprint);
+  const name = decodeEntities(row.store === 'Amazon' ? amazonTitle(row.product) : row.product.replace(/^"|"$/g, '').trim());
+  // A page that only gave us "Amazon.com" cannot name a product: leave it out rather than list it blind.
+  if (name.length < 12 || /^amazon\.com$/i.test(name)) continue;
   deals.push([
-    decodeEntities(row.store === 'Amazon' ? amazonTitle(row.product) : row.product.replace(/^"|"$/g, '').trim()),
+    name,
     row.store,
     Math.round(row.sale * 100) / 100,
     Math.round(row.was * 100) / 100,
