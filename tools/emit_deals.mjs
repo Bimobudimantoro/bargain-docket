@@ -10,6 +10,16 @@ const read = (file) => {
 const label = (row) =>
   (row.page || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\?.*$/, '');
 
+// Amazon titles run on into badges and breadcrumbs; keep the product, drop the rest.
+const amazonTitle = (name) =>
+  name
+    .replace(/^Amazon\.com\s*:\s*/i, '')
+    .split(/\s\|\s/)[0]
+    .split(' - ')[0]
+    .replace(/\s+:\s+[A-Z][A-Za-z &]{0,24}$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 const rows = [...read('deals_built.json'), ...read('deals_amazon.json')];
 const seen = new Set();
 const deals = [];
@@ -21,7 +31,7 @@ for (const row of rows) {
   if (!(row.was > row.sale) || row.sale <= 0) continue;
   seen.add(fingerprint);
   deals.push([
-    row.product.replace(/^"|"$/g, '').replace(/^Amazon.com:s*/, '').trim(),
+    row.store === 'Amazon' ? amazonTitle(row.product) : row.product.replace(/^"|"$/g, '').trim(),
     row.store,
     Math.round(row.sale * 100) / 100,
     Math.round(row.was * 100) / 100,
