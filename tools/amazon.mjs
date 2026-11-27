@@ -15,7 +15,9 @@ const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, b]) => {
   return { title, asin, price, date };
 }).filter((i) => i.asin && i.price);
 
-const seen = new Set();
+const previous = (() => { try { return JSON.parse(readFileSync('deals_amazon.json', 'utf8')); } catch { return []; } })();
+const out = [...previous];
+const seen = new Set(previous.map((r) => (r.url.split('/dp/')[1] || '').slice(0, 10)));
 const picked = [];
 for (const it of items) {
   if (seen.has(it.asin)) continue;
@@ -24,7 +26,6 @@ for (const it of items) {
   if (picked.length >= LIMIT) break;
 }
 
-const out = [];
 for (const it of picked) {
   await new Promise((r) => setTimeout(r, 2500));
   let md;

@@ -28,7 +28,7 @@ export function isFiltered(state) {
 }
 
 const SORTS = {
-  verdict: (x, y) => rankTone(x.a) - rankTone(y.a) || y.a.off - x.a.off,
+  verdict: (x, y) => rankTone(x.a) - rankTone(y.a) || y.a.save - x.a.save || y.a.off - x.a.off,
   discount: (x, y) => y.a.off - x.a.off || y.a.save - x.a.save,
   saving: (x, y) => y.a.save - x.a.save || y.a.off - x.a.off,
   price: (x, y) => x.deal[2] - y.deal[2],

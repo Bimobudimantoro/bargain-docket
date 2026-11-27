@@ -10,6 +10,7 @@ const count = document.getElementById('count');
 const note = document.getElementById('count-note');
 const tally = document.getElementById('tally');
 const reality = document.getElementById('reality');
+const mix = document.getElementById('mix');
 const chipsBox = document.getElementById('categories');
 const storeSelect = document.getElementById('store');
 const search = document.getElementById('q');
@@ -22,12 +23,14 @@ const { categories, stores } = facets(deals);
 const all = deals.map((deal) => ({ deal, a: assess(deal) }));
 
 function buildChips() {
+  const count = (category) => (category ? deals.filter((d) => d[5] === category).length : deals.length);
   for (const name of ['All categories', ...categories]) {
+    const category = name === 'All categories' ? '' : name;
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'chip';
-    chip.dataset.cat = name === 'All categories' ? '' : name;
-    chip.textContent = name;
+    chip.dataset.cat = category;
+    chip.textContent = category ? `${name} ${count(category)}` : `All ${count('')}`;
     chipsBox.append(chip);
   }
   for (const store of stores) {
@@ -106,6 +109,16 @@ function render() {
   if (state.min !== '0') parts.push(`${state.min}%+ off`);
   if (state.q) parts.push(`matching “${state.q}”`);
   note.textContent = parts.length ? `— ${parts.join(' · ')}` : '— every row checked today';
+  const tallyOf = (cls) => visible.filter((r) => r.a.cls === cls).length;
+  mix.textContent = [
+    [tallyOf('strong'), 'strong', 'strong'],
+    [tallyOf('inflated'), 'inflated ref', 'inflated refs'],
+    [tallyOf('routine'), 'routine', 'routine'],
+    [tallyOf('thin'), 'thin', 'thin'],
+  ]
+    .filter(([n]) => n > 0)
+    .map(([n, one, many]) => n + ' ' + (n === 1 ? one : many))
+    .join(' · ');
   reset.hidden = !isFiltered(state);
   renderReality(visible);
 }
